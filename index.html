@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>piiCloak — redact PII before you paste into any AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">piiCloak</div>
+    <div class="tagline">Redact personal and business info before pasting into any AI. Everything runs in your browser. Nothing you load is ever sent anywhere.</div>
+  </header>
+
+  <main class="layout">
+    <section class="col main-col">
+      <div class="region">
+        <h2>1. Redact</h2>
+        <p class="muted">Paste text or load a .txt or .docx file. Review what was found, toggle anything off, then apply.</p>
+        <textarea id="source" rows="8" placeholder="Paste the text you want to redact here..."></textarea>
+        <div class="row">
+          <label class="filebtn">
+            Load .txt or .docx
+            <input id="file-input" type="file" accept=".txt,.docx" hidden>
+          </label>
+          <button id="detect-btn" type="button">Re-scan</button>
+        </div>
+
+        <h3>Review</h3>
+        <div class="row">
+          <input id="add-term" type="text" placeholder="Add a missed term and re-scan">
+          <button id="add-term-btn" type="button">Add term</button>
+        </div>
+        <div id="candidates" class="candidates"></div>
+
+        <div class="row">
+          <button id="apply-btn" type="button" class="primary">Apply redaction</button>
+          <span id="redact-status" class="status"></span>
+        </div>
+        <textarea id="redacted" rows="8" placeholder="Redacted text appears here." readonly></textarea>
+        <div class="row">
+          <button id="copy-redacted" type="button">Copy</button>
+          <button id="download-redacted" type="button">Download .txt</button>
+        </div>
+      </div>
+
+      <div class="region">
+        <h2>2. Restore</h2>
+        <p class="muted">Paste the AI's response below to swap the placeholders back to the real values. If the AI changed a placeholder, that item will not restore.</p>
+        <textarea id="restore-in" rows="6" placeholder="Paste the AI's response here..."></textarea>
+        <div class="row">
+          <button id="restore-btn" type="button" class="primary">Restore</button>
+          <span id="restore-status" class="status"></span>
+        </div>
+        <textarea id="restore-out" rows="6" placeholder="Restored text appears here." readonly></textarea>
+        <div class="row">
+          <button id="copy-restore" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col side-col">
+      <div class="region">
+        <h2>Your terms</h2>
+        <p class="muted">One per line: your name, your company, anything you always want caught. Stored only in this browser.</p>
+        <textarea id="terms" rows="6" placeholder="Jane Doe&#10;Acme Corp"></textarea>
+      </div>
+
+      <div class="region">
+        <h2>Vault</h2>
+        <p class="muted">Value to placeholder map. Held in this browser and in files you choose to export.</p>
+        <div class="tablewrap">
+          <table class="vault">
+            <thead><tr><th>Original</th><th>Placeholder</th></tr></thead>
+            <tbody id="vault-body"></tbody>
+          </table>
+        </div>
+        <div class="row">
+          <button id="export-vault" type="button">Export JSON</button>
+          <label class="filebtn small">
+            Import JSON
+            <input id="import-vault" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button id="clear-vault" type="button" class="danger">Clear</button>
+        </div>
+      </div>
+
+      <div class="region note">
+        <strong>Offline by design.</strong>
+        <p class="muted">Turn off your internet after this page loads and the full redact and restore loop still works. Libraries are bundled locally. No analytics, no account, no server.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span class="muted">piiCloak — proof of concept, v0. MIT licensed. Redaction assists a human review; confirm the list before you apply.</span>
+  </footer>
+
+  <script src="vendor/compromise.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
